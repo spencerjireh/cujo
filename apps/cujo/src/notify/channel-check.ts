@@ -1,15 +1,16 @@
 /**
  * "Can Cujo actually post a card in that channel, and does that role exist?"
  *
- * One rule, asked from two places: an operator binding a repo over the
- * Access-gated API, and a server admin running `/cujo watch`. It was written
- * twice and had already drifted — the API turned a failed permission lookup
- * into a 400 while the command let it escape to a generic "something went
- * wrong" — so it is stated once here and the callers only choose the wording.
+ * One rule, once asked from two places: the operator API that decision 57
+ * deleted, and a server admin running `/cujo watch`, which is the caller that
+ * remains. It was written twice and had already drifted — the API turned a
+ * failed permission lookup into a 400 while the command let it escape to a
+ * generic "something went wrong" — so it is stated once here and the caller
+ * only chooses the wording.
  *
- * The refusal is a typed reason rather than a message. The API answers JSON to
- * a machine and the command answers prose to a person who needs to know what
- * to fix, and neither should have to phrase things the other's way.
+ * The refusal is a typed reason rather than a message. The command answers
+ * prose to a person who needs to know what to fix, and that phrasing is the
+ * command's business, not this rule's.
  */
 
 import { type Logger, errorFields } from "@cujo/log";
@@ -41,8 +42,8 @@ export interface ChannelCheckInput {
   /**
    * The server the channel must belong to. The command passes it, because the
    * option comes from a picker but a crafted interaction could name a channel
-   * anywhere. The operator API omits it and takes whichever server the channel
-   * turns out to be in, which is the answer it is asking for.
+   * anywhere. Absent, the check takes whichever server the channel turns out
+   * to be in.
    */
   expectGuildId?: string;
 }

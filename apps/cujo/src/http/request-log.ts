@@ -15,10 +15,9 @@ import type { Logger } from "@cujo/log";
 import type { MiddlewareHandler } from "hono";
 
 /**
- * Set by the middleware below and readable from any handler. `Env` in
- * `operator/access.ts` extends this rather than redeclaring it, for the reason
- * that file already gives about `email`: a route describing someone else's
- * promise is how two declarations drift apart.
+ * Set by the middleware below and readable from any handler. `OwnerEnv` in
+ * `owner/index.ts` extends this rather than redeclaring it: a route describing
+ * someone else's promise is how two declarations drift apart.
  */
 export type RequestEnv = { Variables: { ray: string; log: Logger } };
 

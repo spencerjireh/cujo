@@ -45,8 +45,8 @@ export const LIMITS = {
  *
  * The mark is served from the repository over `raw.githubusercontent.com`
  * rather than from `apps/web`: Discord's media proxy has to fetch it
- * anonymously, and the operator hostname is gated while the public one is
- * configuration this process cannot depend on. `avatar-64.png` is committed
+ * anonymously, and the board's hostname is configuration this process cannot
+ * depend on. `avatar-64.png` is committed
  * for exactly this (see `brand/tools/render.mjs`).
  */
 const CUJO_NAME = "Cujo";
@@ -607,7 +607,7 @@ export interface PingInput {
  *
  * A private run has no page (decision 57), so its ping renders with the title
  * unlinked — the same rule the card applies. That is where the answer is
- * anyway: the unlock is `/cujo dismiss` on the pull request, not a button on
+ * anyway: the dismissal is `/cujo dismiss` on the pull request, not a button on
  * a board.
  *
  * Once the run leaves `blocked` — dismissed, or superseded by a newer commit

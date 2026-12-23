@@ -217,7 +217,7 @@ async function main(): Promise<void> {
   // window before its run starts, and a newer push inside it takes the slot.
   const debounce = new PushDebounce(() => settings.current().pushDebounceMs);
 
-  // `/cujo dismiss` on the pull request is the unlock (decisions 45, 138), so
+  // `/cujo dismiss` on the pull request is the dismissal (decisions 45, 138), so
   // it is composed here with the same GitHub client the reviews read through
   // and the same runner that writes every status. It reuses the reactor's
   // write client for the acknowledgement, and goes without one when reactions

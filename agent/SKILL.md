@@ -501,7 +501,7 @@ what it does not. It is a fact about what ran, written as one.
 - Any other `critical`, correctness or malice: **`post_blocking_review`**, and
   stop. It posts at once and blocks the merge; nobody is asked. A maintainer
   with write access lifts the block with `/cujo dismiss` on the pull request,
-  and that is the one human decision in the design — the unlock, never the
+  and that is the one human decision in the design — the dismissal, never the
   posting. Do not write anything about that command into `body`.
 
 One call, never two. There is no gated tool and no held finding any more: the

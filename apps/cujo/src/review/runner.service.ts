@@ -1112,7 +1112,7 @@ export class Runner {
   }
 
   /**
-   * The unlock (decision 138): a person with write access lifted a block with
+   * The dismissal (decision 138): a person with write access lifted a block with
    * `/cujo dismiss`. The dismissal is claimed atomically in the store before
    * GitHub is written, so two comments racing for one block dismiss the
    * review once; a GitHub write that fails releases the claim so the next

@@ -4,7 +4,7 @@
  * Pure, and separate from the read that feeds it, because this is the policy
  * and `GitHubReader.permissionFor` is only the fact. The policy is short enough
  * to read in one sitting, which is the point: it is the whole answer to "who is
- * allowed to unlock a merge Cujo blocked, under the bot's name".
+ * allowed to dismiss a block Cujo placed, under the bot's name".
  */
 
 /**
@@ -39,7 +39,7 @@ function sameLogin(a: string, b: string): boolean {
 /**
  * The rule, in order.
  *
- * 1. **A Bot account may not `dismiss`.** The unlock exists to be the one
+ * 1. **A Bot account may not `dismiss`.** The dismissal exists to be the one
  *    thing a coding agent cannot do to the block it earned (decision 138): a
  *    GitHub App's installation account with write access is exactly the
  *    principal that would otherwise lift its own block. Checked first and

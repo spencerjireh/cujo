@@ -9,7 +9,7 @@
  *
  * They route notifications, and one of them forgets a pull request's sessions
  * (decision 123). There is no dismiss command and adding one is a change to
- * the unlock, not a feature (decisions 28, 138); the NotificationStore they
+ * the dismissal, not a feature (decisions 28, 138); the NotificationStore they
  * hold has no way to reach a run's dismissal, and `resetSession` is a callback
  * that cannot either, which is what keeps that true rather than remembered.
  */

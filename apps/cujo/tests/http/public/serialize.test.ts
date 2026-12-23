@@ -123,7 +123,7 @@ describe("the public field allowlist", () => {
    * The one class of person this plane does name. Every row it serves is a run
    * where `isPublic` is true, so the title and the author are already
    * world-readable on the pull request itself — unlike `approver`, which names
-   * a Cujo operator and appears nowhere else (decision 55).
+   * the person who dismissed a block and appears nowhere else (decision 55).
    */
   it("publishes what the pull request already says about itself", () => {
     expect(PUBLIC_SOURCE_FIELDS).toContain("prTitle");
@@ -370,7 +370,7 @@ describe("serializePublicSummary", () => {
     expect(Object.keys(body).sort()).toEqual([...PUBLIC_SUMMARY_FIELDS].sort());
   });
 
-  it("names no Cujo operator", () => {
+  it("names no one who dismissed a block", () => {
     const json = JSON.stringify(serializePublicSummary(sentinelRow()));
     expect(json).not.toContain("SENTINEL_approver");
     expect(json).not.toContain("SENTINEL_decidedAt");

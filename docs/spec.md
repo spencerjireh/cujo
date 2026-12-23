@@ -34,7 +34,7 @@ and an action. The reasons live in `docs/decisions.md`.
 - Remediation (a fix PR on `critical`). It is a stretch, not a requirement.
 - Lifting a block from Discord. Contract 7 notifies and does not decide. The
   interactions endpoint carries `/cujo` (Contract 8), but nothing on it lifts a
-  block (decision 23). The unlock is on the pull request, and its principal is
+  block (decision 23). The dismissal is on the pull request, and its principal is
   repo write (Contract 1, decisions 44, 45 and 138).
 
 ## Contract 1 — the trigger
@@ -56,7 +56,7 @@ no code reads an issue (decision 50). A `repository` event re-stamps
 `is_public` on every run of that repo, matched case-insensitively (decision
 34).
 
-**Commands.** An `issue_comment` may carry `/cujo dismiss`, the unlock
+**Commands.** An `issue_comment` may carry `/cujo dismiss`, the dismissal
 (Contract 4, decisions 45 and 138), or `/cujo review`, a new review of the
 current head (decision 63). Only `created` is acted on; a comment on an issue
 is ignored. The route answers 200 at once and works after.
@@ -546,9 +546,9 @@ finding is not held out of `previous_findings`.
   or noisier than on base.
 - **`info`** — what ran and what it showed, when nothing is wrong.
 
-## Contract 4 — reviews, the block and the unlock
+## Contract 4 — reviews, the block and the dismissal
 
-Every review posts automatically. The one human decision is the unlock. Two
+Every review posts automatically. The one human decision is the dismissal. Two
 tools on `github-mcp`:
 
 | Tool | When | GitHub review |
@@ -608,7 +608,7 @@ the id is cached per run. It needs `checks: write`; without it the write fails
 with 403 and nothing else changes. `CUJO_PR_CHECKS=0` turns it off. A merge is
 held only where branch protection **requires** `cujo/guard`.
 
-**The unlock is `/cujo dismiss`** (Contract 1, decisions 44, 45, 138, 182), for
+**The dismissal is `/cujo dismiss`** (Contract 1, decisions 44, 45, 138, 182), for
 the run on the current head, when `blocked`, `error` or `unproven`: the three
 statuses whose check fails. In order: claim
 (`claimDecision`, one winner); dismiss the bot's `CHANGES_REQUESTED` reviews
@@ -971,7 +971,7 @@ scan) and falls back to known repos. Commands are registered per server at
 startup with a full replace (decision 28).
 
 **What this endpoint may not do.** It cannot lift a block, and must not be
-extended to (decision 23). The unlock is `/cujo dismiss` on the pull request
+extended to (decision 23). The dismissal is `/cujo dismiss` on the pull request
 (Contract 1, decisions 43, 45 and 138).
 
 ## Contract 9 — the pull request's own reaction

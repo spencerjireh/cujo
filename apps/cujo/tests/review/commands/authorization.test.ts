@@ -41,7 +41,7 @@ describe("authorizeCommand", () => {
   });
 
   it("will not let a Bot account lift a block, whatever access it holds (decision 138)", () => {
-    // The unlock exists to be the one thing a coding agent cannot do to the
+    // The dismissal exists to be the one thing a coding agent cannot do to the
     // block it earned. Refused before the permission is even read, so a bot
     // with admin is refused for the reason that names it.
     for (const permission of ["admin", "write", "read", "unknown"] as const) {

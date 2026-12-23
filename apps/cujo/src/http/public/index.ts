@@ -1,9 +1,10 @@
 /**
  * The public plane: the run board as an anonymous visitor sees it (decision 34).
  *
- * No Access check, by construction rather than by omission — `router.ts` mounts
- * this group on its own Hono instance, beside the gated one rather than under
- * it, so the operator gate's `app.use("*")` cannot compose with these handlers.
+ * No credential check, by construction rather than by omission — `router.ts`
+ * mounts this group on its own Hono instance, beside the owner plane rather
+ * than under it, so that plane's session check cannot compose with these
+ * handlers.
  * There is no verifier in `PublicDeps` and no route here writes anything.
  *
  * Two conditions guard every response: the run must exist, and its repo must
