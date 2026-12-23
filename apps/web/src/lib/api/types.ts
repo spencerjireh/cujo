@@ -142,8 +142,9 @@ export interface SetupTimings {
 
 export interface CheckState {
   /**
-   * The harness thread. Operator plane only: it is a harness handle, and the
-   * public serializer publishes none of those (decision 34).
+   * The harness thread. No route serves it: it is a harness handle, and the
+   * public serializer, which the owner plane shares, publishes none of those
+   * (decision 34).
    */
   threadId?: string;
   title: string;
@@ -204,7 +205,7 @@ interface ReviewComment {
 }
 
 /**
- * `toolCallId` and `findings` are operator-only: the public serializer shapes
+ * No route serves `toolCallId` or `findings`: the public serializer shapes
  * them out, since one is a harness handle and the other is the agent's own
  * unvalidated tool-call payload (decision 34).
  */

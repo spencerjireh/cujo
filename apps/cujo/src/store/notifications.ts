@@ -1,7 +1,6 @@
 /**
  * What Cujo remembers about notifying Discord: which repo goes to which
- * channel, which server an operator allowed, and which message was already
- * posted for a run (spec Contracts 7 and 8).
+ * channel in which server, and which message was already posted for a run (spec Contracts 7 and 8).
  *
  * Deliberately holds no run state and no way to reach any. The `/cujo`
  * commands are handed one of these and nothing else, which is what makes

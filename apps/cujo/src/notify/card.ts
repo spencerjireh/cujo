@@ -45,8 +45,8 @@ export const LIMITS = {
  *
  * The mark is served from the repository over `raw.githubusercontent.com`
  * rather than from `apps/web`: Discord's media proxy has to fetch it
- * anonymously, and the operator hostname is gated while the public one is
- * configuration this process cannot depend on. `avatar-64.png` is committed
+ * anonymously, and the board's hostname is configuration this process cannot
+ * depend on. `avatar-64.png` is committed
  * for exactly this (see `brand/tools/render.mjs`).
  */
 const CUJO_NAME = "Cujo";

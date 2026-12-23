@@ -1,11 +1,11 @@
 /**
  * What Cujo remembers about notifying a Discord server: which repo goes to
- * which channel, which server is allowed to ask, and which message it already
- * posted for a run (spec Contracts 7 and 8).
+ * which channel in which server, and which message it already posted for a
+ * run (spec Contracts 7 and 8).
  *
  * Separate from the run projection in `review/types.ts` because these are
- * operator data, not run state — they outlive any single run, they are written
- * by an operator or a slash command rather than derived from harness events,
+ * configuration, not run state — they outlive any single run, they are written
+ * by a slash command rather than derived from harness events,
  * and nothing here is part of what a review concludes. The only thing crossing
  * over is `RunStatus`, which the card's dedupe key is expressed in.
  */
@@ -13,7 +13,7 @@
 import type { RunStatus } from "../review/types";
 
 /**
- * One repo bound to one Discord channel (Contract 7). Operator data rather
+ * One repo bound to one Discord channel (Contract 7). Configuration rather
  * than run state, which is why it lives in the store and not the environment
  * (decision 24).
  */
@@ -26,9 +26,9 @@ export interface DiscordChannelRecord {
   /** Mentioned by the ping a blocked run posts. Null means ping with no mention. */
   notifyRoleId: string | null;
   /**
-   * Who bound it: an operator's Access email, or `discord:<user id>` when it
-   * came from a slash command (Contract 8). Null for a binding written before
-   * the column existed.
+   * Who bound it: `discord:<user id>`, from a slash command (Contract 8). A
+   * row from before decision 57 may hold an operator's Access email, and one
+   * from before the column existed holds null.
    */
   boundBy: string | null;
   createdAt: string;

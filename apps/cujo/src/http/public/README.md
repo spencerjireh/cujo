@@ -22,4 +22,5 @@ by spreading a run and deleting fields: that publishes every field added to
 `Projection` from then on. Add the field name to `PUBLIC_SOURCE_FIELDS` or
 `WITHHELD_SOURCE_FIELDS` and let the test tell you which one you forgot.
 
-Do not import from `../operator/`.
+Do not import from `../owner/`. The owner plane builds on these serializers
+and adds what only an owner may see; the dependency runs one way.

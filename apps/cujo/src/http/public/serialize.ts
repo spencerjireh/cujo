@@ -1,12 +1,12 @@
 /**
  * The public wire shape (decision 34).
  *
- * Built field by field from an allowlist, never by removing fields from the
- * operator serializer. The difference is the default: a redaction like
+ * Built field by field from an allowlist, never by removing fields from a
+ * fuller shape. The difference is the default: a redaction like
  * `{ approver, ...rest }` publishes every field added to `Projection` from then
  * on, while construction names what may be seen and so publishes nothing new
  * until somebody writes it down. Nothing in this file may import from
- * `../operator/`.
+ * `../owner/`, which builds on it and adds what only an owner may see.
  *
  * `PUBLIC_SOURCE_FIELDS` and `WITHHELD_SOURCE_FIELDS` together must cover every
  * key of `RunRecord` and `Projection`; the test asserts that, so a new field is
@@ -50,8 +50,8 @@ export const PUBLIC_SOURCE_FIELDS: readonly SourceField[] = [
   // What the pull request says about itself (decision 55). Published because
   // every row this plane serves is one where `is_public` is true, so the title
   // and the author are already world-readable on GitHub — a different fact
-  // from `approver` below, which names a Cujo operator and appears nowhere
-  // else.
+  // from `approver` below, which names the person who dismissed a block and
+  // appears nowhere else.
   "prTitle",
   "prAuthorLogin",
   "prAuthorId",
