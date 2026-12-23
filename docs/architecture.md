@@ -63,7 +63,7 @@ reports. No secret ever enters the sandbox. A diff run never opens the bridge.
 ## System map
 
 `apps/cujo` is the only service GitHub touches. A person reads the board and
-lifts a block on the pull request. Thick edges are the block and the unlock.
+lifts a block on the pull request. Thick edges are the block and the dismissal.
 
 ```mermaid
 flowchart LR
@@ -142,7 +142,7 @@ Every crossing, with what it carries and what protects it:
 | Discord → `apps/cujo` | HTTPS on `cujo-ingress` | A `/cujo` interaction (Contract 8) | Ed25519 against `DISCORD_PUBLIC_KEY`; invalid is 401 |
 | `apps/cujo` → Discord | HTTPS | One card per run, every string escaped and mention-suppressed (Contract 7) | `DISCORD_BOT_TOKEN`, held only by `apps/cujo` |
 
-## The block and the unlock
+## The block and the dismissal
 
 Nothing is held (decision 138). A `critical` finding posts a REQUEST_CHANGES
 review at once, and `apps/cujo` fails the `cujo/guard` check run. Branch
@@ -198,7 +198,7 @@ a run ends that run `superseded`.
 - **A. Nothing is wrong.** Four checks run, one COMMENT review posts, the reaction ends `clean` (Contract 9).
 - **B. The pull request breaks something.** A head-only test failure forces `critical`; the fix commit gets its own run and a passing check.
 - **C. "Prove it."** A maintainer asks in a review thread; Cujo answers from a session with no write tool (Contract 10, decision 47).
-- **D. The unlock.** Unknown egress during an install blocks the merge; a maintainer with write access comments `/cujo dismiss` (decisions 44, 138).
+- **D. The dismissal.** Unknown egress during an install blocks the merge; a maintainer with write access comments `/cujo dismiss` (decisions 44, 138).
 - **F. Outside contributor.** A fork author reads every finding; Cujo refuses their `/cujo` commands and `@cujo-guard` messages, out loud.
 
 ## Deployment topology

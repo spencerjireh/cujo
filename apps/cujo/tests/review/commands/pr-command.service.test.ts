@@ -1,5 +1,5 @@
 /**
- * The unlock, from a pull request comment (decisions 44, 45, 138).
+ * The dismissal, from a pull request comment (decisions 44, 45, 138).
  *
  * Every case here is one of the flows `docs/architecture.md` "User flows" D and F
  * describe: a maintainer dismisses, the author cannot, a bot cannot, a stale
@@ -138,7 +138,7 @@ describe("PrCommandService", () => {
   });
 
   it("refuses a Bot account a dismissal before asking GitHub who it is", async () => {
-    // The unlock is the one thing a coding agent cannot do to the block it
+    // The dismissal is the one thing a coding agent cannot do to the block it
     // earned (decision 138). Refused on the payload's own word, so no
     // permission read is spent on it and no permission can let it through.
     const bot = harness({ permission: "admin" });
@@ -281,7 +281,7 @@ describe("PrCommandService", () => {
     expect(lines.some((l) => l.event === "comment.command.applied")).toBe(true);
   });
 
-  it("logs who decided what, which is the audit trail the unlock exists for", async () => {
+  it("logs who decided what, which is the audit trail the dismissal exists for", async () => {
     await h.send("/cujo dismiss");
     expect(h.lines.find((l) => l.event === "comment.command.applied")).toMatchObject({
       repo: "o/r",

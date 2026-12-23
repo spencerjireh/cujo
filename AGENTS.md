@@ -71,7 +71,7 @@ may ever reach the sandbox. Treat any change that moves data across this line as
 a design change.
 
 Read `docs/architecture.md` for the components, the crossings table, the
-block and the unlock, and the deployment topology. What follows is only what you need
+block and the dismissal, and the deployment topology. What follows is only what you need
 before you can read anything else: where code goes, and what governs that.
 
 `apps/cujo` (Hono, `node:sqlite`) is the harness's sole client and the only
@@ -85,7 +85,7 @@ src/
     ingress/        INTERNET. A signature is the only gate. Cannot approve.
     public/         INTERNET, no gate. Read-only, public repos, no operator named.
   review/           a PR becomes a run: start, follow, fold, hard rules
-    commands/       /cujo dismiss, review from a PR comment: the unlock
+    commands/       /cujo dismiss, review from a PR comment: the dismissal
   converse/         @cujo-guard: its own session, no write tool, never Runner
   notify/           Discord cards, pings, /cujo commands, the PR reaction
   clients/          the only outbound IO; imports from nothing else here

@@ -184,7 +184,7 @@ export function buildAgentSpec(
     instructions: rubric,
     subagents,
     // Nothing is gated (decision 138). A block posts at once and the human
-    // decision is the unlock on the pull request, so no tool waits for a
+    // decision is the dismissal on the pull request, so no tool waits for a
     // person; the harness keeps its gate as a capability nobody names here.
     // Both empty lists mean what they say (decision 128).
     mcpServers: [

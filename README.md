@@ -25,7 +25,7 @@ disposable sandbox and cites what the code did.
 1. A pull request opens; the GitHub App sends the webhook to Cujo.
 2. A diff run reads the diff and the repository's standards files and posts findings of at most `warn`.
 3. A sandbox run runs the tests on base and head, probes the changed code, boots the app, and installs each new dependency under sensors.
-4. Hard rules force `critical` on a regression, a test-secret read, a sensitive write, or unknown network access during an install.
+4. Hard rules force `critical` on a regression, a decoy read, a sensitive write, or unknown network access during an install.
 5. A `critical` fails the `cujo/guard` check; a maintainer lifts it with `/cujo dismiss` on the pull request.
 
 The agent runs on Cujo's own harness, `apps/harness`, built on the

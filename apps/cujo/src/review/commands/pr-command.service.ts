@@ -2,7 +2,7 @@
  * `/cujo dismiss` and `/cujo review`, from a pull request comment (decisions
  * 45, 138).
  *
- * This is the unlock. A block posts at once and only a person lifts it, so
+ * This is the dismissal. A block posts at once and only a person lifts it, so
  * every decision made here is made in the trusted plane on an HMAC-verified
  * delivery, and none of it is made by a model.
  *

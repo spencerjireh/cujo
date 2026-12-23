@@ -142,7 +142,7 @@ interface IssueCommentEvent {
     body: string;
     /**
      * `type` is GitHub's own word for the account — `User`, `Bot`,
-     * `Organization` — and the one fact the unlock refuses on without a
+     * `Organization` — and the one fact the dismissal refuses on without a
      * read (decision 138). Null when the payload did not say.
      */
     user: { login: string; type: string | null } | null;

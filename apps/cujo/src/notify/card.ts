@@ -607,7 +607,7 @@ export interface PingInput {
  *
  * A private run has no page (decision 57), so its ping renders with the title
  * unlinked — the same rule the card applies. That is where the answer is
- * anyway: the unlock is `/cujo dismiss` on the pull request, not a button on
+ * anyway: the dismissal is `/cujo dismiss` on the pull request, not a button on
  * a board.
  *
  * Once the run leaves `blocked` — dismissed, or superseded by a newer commit

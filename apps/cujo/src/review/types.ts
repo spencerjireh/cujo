@@ -53,7 +53,7 @@ export type RunStatus =
  * The statuses a person may lift with `/cujo dismiss`: the ones whose
  * `cujo/guard` check fails (decisions 138, 182). `blocked` is a verdict;
  * `error` and `unproven` are the absence of one, and the check fails closed
- * on both, so the same unlock has to reach them. One list, read by the
+ * on both, so the same dismissal has to reach them. One list, read by the
  * runner's refusal and by the store's claim, so the two cannot disagree.
  */
 export const DISMISSABLE_STATUSES = ["blocked", "error", "unproven"] as const satisfies RunStatus[];

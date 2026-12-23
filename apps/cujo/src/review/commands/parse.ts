@@ -15,7 +15,7 @@
  * The rule the whole file serves: **a line only counts if a reader can see
  * it.** Where GitHub's markdown and this scanner might disagree, the scanner
  * skips the line. Skipping a real command costs a person one retry; matching
- * an invisible one hands a stranger the unlock.
+ * an invisible one hands a stranger the dismissal.
  */
 
 import type { CommandVerb } from "./authorization";

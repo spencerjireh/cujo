@@ -5,7 +5,7 @@
  * (decision 5), with no access to those reports, so here it is only a tool
  * name, passed to `postReview` for the log line and the marker. Neither is
  * gated any more: the merge lock is a check run `apps/cujo` writes, and the
- * human decision is the unlock (decision 138).
+ * human decision is the dismissal (decision 138).
  */
 
 import { type Logger, createLogger, errorFields } from "@cujo/log";

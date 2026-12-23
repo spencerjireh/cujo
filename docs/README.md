@@ -4,7 +4,7 @@ The design of record. The code follows these docs; a design change lands here
 first. For what Cujo is and how to run it, see the [top-level README](../README.md).
 
 - [architecture.md](architecture.md) — the components, the trust boundary, every
-  crossing, the block and the unlock, and the deployment.
+  crossing, the block and the dismissal, and the deployment.
 - [spec.md](spec.md) — the contracts the code follows, numbered 1 to 12. Current
   rules only; each cites the decisions behind it.
 - [decisions.md](decisions.md) — every load-bearing choice, indexed, in a short
